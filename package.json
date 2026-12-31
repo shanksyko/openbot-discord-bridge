@@ -1,0 +1,21 @@
+{
+  "name": "openbot-discord-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ponte Node.js entre bots do Discord e agentes OpenBot, com painel local de configuração",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "check": "node src/cli.js check",
+    "start": "node src/cli.js start",
+    "ui": "node src/cli.js ui",
+    "status": "node src/cli.js status",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "guildHint": "Servidor de teste",
+  "waitTimeoutSec": 1800,
+  "pollIntervalSec": 2,
+  "defaultHandler": "Coordenador",
+  "fallbackHandler": "Agente Geral",
+  "replyLanguage": "",
+  "channelSync": { "enabled": true, "apply": false, "intervalSec": 8, "applyNames": [] },
+  "accessControl": { "enabled": true, "allowedUserIds": ["100000000000000001"] },
+  "channelLinks": [
+    { "discord": "projeto-site", "openbotName": "Projeto Site", "openbotId": "ob-site" },
+    { "discord": "geral", "openbotName": "TI", "openbotId": "ob-ti" }
+  ],
+  "bots": [
+    {
+      "discordName": "Agente de dados",
+      "tokenEnv": "DISCORD_TOKEN_DADOS",
+      "agentId": "agent-test-01",
+      "agentName": "Agent Researcher",
+      "aliases": ["dados", "researcher", "pesquisa"],
+      "keywords": ["pesquisa", "pesquisar", "researcher", "levantamento"]
+    },
+    {
+      "discordName": "Agente Geral",
+      "tokenEnv": "DISCORD_TOKEN_GERAL",
+      "agentId": "agent-test-02",
+      "agentName": "General Agent",
+      "aliases": ["geral", "general"],
+      "keywords": []
+    },
+    {
+      "discordName": "Arquiteto de software",
+      "tokenEnv": "DISCORD_TOKEN_ARQUITETO",
+      "agentId": "agent-test-03",
+      "agentName": "Systems Architect & Strategic Planner",
+      "aliases": ["arquiteto", "architect"],
+      "keywords": ["arquitetura", "adr", "desenho tecnico"]
+    },
+    {
+      "discordName": "Coordenador",
+      "tokenEnv": "DISCORD_TOKEN_COORDENADOR",
+      "agentId": "agent-test-04",
+      "agentName": "Coordinator",
+      "aliases": ["coordenador", "coordinator"],
+      "keywords": []
+    },
+    {
+      "discordName": "Programador",
+      "tokenEnv": "DISCORD_TOKEN_PROGRAMADOR",
+      "agentId": "agent-test-05",
+      "agentName": "IT Specialist - DEV",
+      "aliases": ["programador", "dev"],
+      "keywords": [
+        "codigo",
+        "script",
+        "bug",
+        "api",
+        "aplicativo",
+        "program*",
+        "corrig*",
+        "node",
+        "bridge",
+        "roteamento",
+        "direcion*",
+        "mensagem aleatoria",
+        "mensagens aleatorias"
+      ]
+    },
+    {
+      "discordName": "UIUXAgent",
+      "tokenEnv": "DISCORD_TOKEN_UIUX",
+      "agentId": "agent-test-06",
+      "agentName": "UI/UX Agent",
+      "aliases": ["uiux", "ui/ux", "uiuxagent", "design"],
+      "keywords": ["interface", "painel", "tela", "layout", "grafica", "botao", "usabilidade", "ui/ux", "uiux"]
+    },
+    {
+      "discordName": "TestingAgent",
+      "tokenEnv": "DISCORD_TOKEN_TESTING",
+      "agentId": "agent-test-07",
+      "agentName": "Testing Agent",
+      "aliases": ["testes", "testing", "testingagent", "qa"],
+      "keywords": ["teste*", "qa*", "homolog*"]
+    },
+    {
+      "discordName": "GamesSpecialist",
+      "tokenEnv": "DISCORD_TOKEN_GAMES",
+      "agentId": "agent-test-08",
+      "agentName": "Games Specialist",
+      "aliases": ["games", "gamesspecialist", "jogos"],
+      "keywords": ["jogo", "jogos", "games", "gameplay"]
+    },
+    {
+      "discordName": "MarketingSpecialist",
+      "tokenEnv": "DISCORD_TOKEN_MARKETING",
+      "agentId": "agent-test-09",
+      "agentName": "Marketing Specialist",
+      "aliases": ["marketing", "marketingspecialist"],
+      "keywords": ["marketing", "campanha", "divulgacao"]
+    },
+    {
+      "discordName": "IT-InfraOps",
+      "tokenEnv": "DISCORD_TOKEN_INFRAOPS",
+      "agentId": "agent-test-10",
+      "agentName": "IT Specialist - InfraOps",
+      "aliases": ["infraops", "infra", "infraestrutura", "it-infraops"],
+      "keywords": ["servico", "windows", "boot", "reboot", "infra", "rede", "servidor"]
+    }
+  ]
+}

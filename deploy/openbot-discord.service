@@ -1,0 +1,26 @@
+[Unit]
+Description=Integração dos agentes OpenBot com o Discord
+Wants=network-online.target openbot.service
+After=network-online.target openbot.service
+PartOf=openbot.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=openbot
+Group=openbot
+WorkingDirectory=/srv/openbot-discord
+EnvironmentFile=/etc/openbot-discord/bridge.env
+ExecStartPre=/usr/bin/node src/cli.js check
+ExecStart=/usr/bin/node src/cli.js start
+Restart=on-failure
+RestartSec=20s
+TimeoutStartSec=45s
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/openbot-discord
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

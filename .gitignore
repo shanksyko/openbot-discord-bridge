@@ -1,0 +1,54 @@
+# Local configuration and credentials
+bots.json
+# Fictitious config used by the tests
+!test/fixtures/bots.json
+bots.previous.json
+bots.edit.lock
+.bots*.tmp
+.*.tmp
+.env
+.env.*
+!.env.example
+*.token
+tokens/
+secrets/
+
+# Runtime state and logs
+handled.json
+bridge.lock
+bridge-status.json
+.bridge-status.json.*.tmp
+bridge*.log
+bridge.out.log
+bridge.err.log
+ui.out.log
+ui.err.log
+requests.jsonl
+channel-sync.json
+channel-sync-preview.json
+message-sync.json
+message-sync-preview.json
+notes.jsonl
+reminders.json
+inbox/
+logs/
+vault/
+*.log
+
+# Python environment/cache
+.venv/
+venv/
+runtime/
+models/
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+dist/
+
+# OS/editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

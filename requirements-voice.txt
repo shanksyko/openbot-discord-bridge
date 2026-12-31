@@ -1,0 +1,5 @@
+# Opcional: transcrição local de mensagens de voz (Python 3.9+).
+# Instale na pasta que a ponte procura, a partir da raiz do projeto:
+#   python -m pip install --target runtime/py -r requirements-voice.txt
+# O modelo (padrão "small", troque com OPENBOT_WHISPER_MODEL) é baixado para models/ no primeiro áudio.
+faster-whisper

@@ -1,0 +1,59 @@
+{
+  "guildHint": "Discord server name (optional hint)",
+  "waitTimeoutSec": 1800,
+  "pollIntervalSec": 2,
+  "defaultHandler": "Example bot",
+  "fallbackHandler": "",
+  "replyLanguage": "",
+  "debug": false,
+  "everyoneResponds": true,
+  "showThoughts": true,
+  "discordHistory": true,
+  "taskThreads": true,
+  "alerts": true,
+  "slashCommands": true,
+  "channelSync": {
+    "enabled": true,
+    "apply": false,
+    "intervalSec": 8,
+    "applyNames": []
+  },
+  "messageSync": {
+    "enabled": false,
+    "apply": false,
+    "vault": false,
+    "vaultApply": false,
+    "intervalSec": 15,
+    "maxMessagesPerTick": 25,
+    "includeAppStudio": false,
+    "includeArchivedChannels": true,
+    "includeSideThreads": true,
+    "vaultDir": "",
+    "applyChats": [],
+    "ownerName": "",
+    "pauseAfterErrors": 3,
+    "skipAttachments": false
+  },
+  "accessControl": {
+    "enabled": true,
+    "allowedUserIds": []
+  },
+  "channelLinks": [
+    {
+      "discord": "discord-channel-name",
+      "openbotName": "OpenBot channel name",
+      "openbotId": "replace-with-openbot-channel-id"
+    }
+  ],
+  "bots": [
+    {
+      "discordName": "Example bot",
+      "tokenEnv": "DISCORD_TOKEN_EXAMPLE",
+      "tokenFile": "",
+      "agentId": "replace-with-openbot-agent-id",
+      "agentName": "OpenBot agent name",
+      "aliases": ["optional alias"],
+      "keywords": []
+    }
+  ]
+}

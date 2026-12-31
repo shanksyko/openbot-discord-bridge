@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Discord ↔ OpenBot</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <nav class="nav" aria-label="Seções">
+    <div class="brand"><span aria-hidden="true">◆</span> Discord ↔ OpenBot</div>
+    <a href="#inicio" data-view="inicio"><span aria-hidden="true">⌂</span>Início</a>
+    <a href="#bots" data-view="bots"><span aria-hidden="true">◉</span>Bots</a>
+    <a href="#canais" data-view="canais"><span aria-hidden="true">#</span>Canais</a>
+    <a href="#atividade" data-view="atividade"><span aria-hidden="true">≋</span>Atividade</a>
+    <a href="#tutoriais" data-view="tutoriais"><span aria-hidden="true">?</span>Tutoriais</a>
+  </nav>
+
+  <main id="conteudo" tabindex="-1">
+    <div id="live" class="banner" role="status" aria-live="polite">Carregando configuração…</div>
+
+    <div id="loading" class="skeletons" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="fatal" class="card empty" hidden>
+      <h2>Não foi possível abrir a configuração</h2>
+      <p id="fatalText"></p>
+      <button type="button" id="retry" class="primary">Tentar de novo</button>
+    </div>
+
+    <div id="app" hidden>
+      <section id="view-inicio" class="view" aria-labelledby="h-inicio">
+        <h1 id="h-inicio" tabindex="-1">Início</h1>
+        <div class="stats">
+          <a class="card stat" href="#bots"><span>Bots online</span><strong id="statOnline">—</strong><small id="statOnlineNote"></small></a>
+          <a class="card stat" href="#bots"><span>Tokens encontrados</span><strong id="statTokens">—</strong><small id="statTokensNote"></small></a>
+          <a class="card stat" href="#canais"><span>Canais vinculados</span><strong id="statChannels">—</strong><small>na configuração</small></a>
+          <div class="card stat"><span>Última sincronização</span><strong id="statSync">Sem dados</strong><small id="statSyncNote"></small></div>
+        </div>
+        <div class="card">
+          <h2>Precisa de atenção</h2>
+          <ul id="alerts" class="plain"></ul>
+        </div>
+        <div class="card">
+          <h2>Usuários autorizados</h2>
+          <p id="accessText" class="meta"></p>
+          <button type="button" data-action="access">Editar lista</button>
+        </div>
+        <div class="card">
+          <h2>Primeiro uso</h2>
+          <ol class="steps">
+            <li><div><b>1. Liberar o seu ID do Discord</b><p>A lista começa ligada e vazia: ninguém é atendido até você incluir o seu ID de usuário do Discord.</p></div><button type="button" class="btn" data-action="access">Editar lista</button></li>
+            <li><div><b>2. Criar o bot no Discord</b><p>Portal de desenvolvedores, ligar leitura de mensagens e convidar.</p></div><a class="btn" href="#tutoriais/adicionar">Ver passos</a></li>
+            <li><div><b>3. Cadastrar o bot e colar o token</b><p>Escolha o agente OpenBot e cole o token. Ele é conferido com o Discord e fica só neste computador.</p></div><button type="button" class="btn" data-action="add-bot">Adicionar bot</button></li>
+            <li><div><b>4. Dar assuntos aos bots</b><p>Opcional. Com assuntos, o bot padrão passa cada pergunta a quem entende do tema.</p></div><a class="btn" href="#tutoriais/assuntos">Ver como</a></li>
+            <li><div><b>5. Vincular o canal</b><p>Ligue o canal do Discord ao canal do OpenBot.</p></div><button type="button" class="btn" data-action="add-channel">Adicionar canal</button></li>
+            <li><div><b>6. Testar</b><p>Salva e confere tokens, agentes e dependências.</p></div><button type="button" class="btn" data-action="check">Validar agora</button></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>Ações</h2>
+          <p id="bridgeState" class="meta" role="status"></p>
+          <div class="row">
+            <button type="button" data-action="check">Validar configuração</button>
+            <button type="button" data-action="start">Iniciar bridge</button>
+            <button type="button" data-action="restart">Reiniciar bridge</button>
+            <button type="button" data-action="reload">Recarregar</button>
+            <button type="button" data-action="restore" class="danger-ghost">Restaurar anterior</button>
+          </div>
+          <pre id="output" tabindex="0" aria-label="Resultado da validação" hidden></pre>
+        </div>
+        <details class="card">
+          <summary>Preferências</summary>
+          <form id="prefs" class="grid" autocomplete="off">
+            <label>Servidor do Discord (anotação)<input name="guildHint"></label>
+            <label>Bot padrão (recebe mensagens sem nome)<select name="defaultHandler"></select></label>
+            <label>Bot reserva (nenhum assunto combina)<select name="fallbackHandler"></select></label>
+            <label>Idioma das respostas (ex.: pt-BR, en)<input name="replyLanguage" maxlength="40" placeholder="vazio = o de quem escreveu"></label>
+            <label>Espera máxima por resposta (segundos)<input name="waitTimeoutSec" type="number" min="30" required></label>
+            <label>Intervalo de consulta (segundos)<input name="pollIntervalSec" type="number" min="1" step="0.5" required></label>
+            <label class="check"><input name="everyoneResponds" type="checkbox"><span>Convocar todos: <code>!todos</code>, <code>@everyone</code> ou <code>@here</code></span></label>
+            <label class="check"><input name="showThoughts" type="checkbox"><span>Mostrar o pensamento do agente no Discord</span></label>
+            <label class="check"><input name="discordHistory" type="checkbox"><span>Mandar o histórico recente deste canal do Discord</span></label>
+            <label class="check"><input name="taskThreads" type="checkbox"><span>Abrir uma thread para cada pedido</span></label>
+            <label class="check"><input name="alerts" type="checkbox"><span>Avisar no Discord se um bot cair ou um pedido travar</span></label>
+            <label class="check"><input name="slashCommands" type="checkbox"><span>Comandos /status, /agentes, /nota, /git e /lembretes</span></label>
+          </form>
+        </details>
+      </section>
+
+      <section id="view-bots" class="view" aria-labelledby="h-bots" hidden>
+        <div class="head"><h1 id="h-bots" tabindex="-1">Bots</h1><button type="button" class="primary" data-action="add-bot">Adicionar bot</button></div>
+        <label class="search">Buscar bot<input id="botSearch" type="search" placeholder="Nome do bot ou agente"></label>
+        <ul id="botList" class="cards"></ul>
+      </section>
+
+      <section id="view-canais" class="view" aria-labelledby="h-canais" hidden>
+        <div class="head"><h1 id="h-canais" tabindex="-1">Canais</h1><button type="button" class="primary" data-action="add-channel">Vincular canal</button></div>
+        <p id="syncMode" class="note"></p>
+        <p class="note"><a href="#tutoriais/canais">Como funcionam os canais automáticos</a></p>
+        <ul id="channelList" class="cards"></ul>
+        <details class="card"><summary>Prévia da sincronização</summary><ul id="preview" class="plain"></ul></details>
+        <details class="card"><summary>Prévia dos chats OpenBot</summary><p id="chatSyncMode" class="note"></p><ul id="chatPreview" class="plain"></ul></details>
+      </section>
+
+      <section id="view-atividade" class="view" aria-labelledby="h-atividade" hidden>
+        <div class="head"><h1 id="h-atividade" tabindex="-1">Atividade</h1><button type="button" data-action="activity">Atualizar</button></div>
+        <h2>Métricas</h2>
+        <div id="metrics"></div>
+        <h2>Pedidos recentes</h2>
+        <div class="grid">
+          <label>Bot<select id="fBot"></select></label>
+          <label>Canal<select id="fChannel"></select></label>
+          <label>Situação<select id="fStatus"><option value="">Todas</option><option value="fail">Só falhas</option></select></label>
+        </div>
+        <div id="events"></div>
+        <h2>Sincronização de canais</h2>
+        <div id="activity"></div>
+      </section>
+
+      <section id="view-tutoriais" class="view" aria-labelledby="h-tutoriais" hidden>
+        <h1 id="h-tutoriais" tabindex="-1">Tutoriais</h1>
+
+        <details class="card" id="t-adicionar">
+          <summary>Como adicionar um bot</summary>
+          <ol>
+            <li>Abra o <b>Discord Developer Portal</b> (site do Discord para criar bots) e clique em <b>New Application</b>. Dê o nome do bot.</li>
+            <li>Na aba <b>Bot</b>, ligue <b>Message Content Intent</b> (permissão para ler o texto das mensagens). Sem isso o bot não funciona.</li>
+            <li>Na aba <b>OAuth2</b>, gere um convite com o escopo <code>bot</code> e as permissões: ver canais, enviar mensagens e ler histórico. Não precisa de administrador.</li>
+            <li>Abra o link do convite e escolha o seu servidor.</li>
+            <li>Copie o token (veja o próximo tutorial).</li>
+            <li>No OpenBot, ligue <b>Local scripts</b> no agente que vai responder.</li>
+            <li>Aqui, abra <a href="#bots">Bots</a>, clique em <b>Adicionar bot</b>, escolha o agente, cole o token e salve.</li>
+            <li>Em <a href="#inicio">Início</a>, clique em <b>Validar configuração</b>.</li>
+            <li>Um bot novo só entra no ar depois que o bridge (o programa que liga os dois lados) for reiniciado. Use <b>Reiniciar bridge</b>, em Início.</li>
+          </ol>
+        </details>
+
+        <details class="card" id="t-token">
+          <summary>Como colar o token do bot</summary>
+          <p>O token é a senha do bot. Quem tiver o token controla o bot.</p>
+          <ol>
+            <li>No portal, aba <b>Bot</b>, use <b>Reset Token</b> e copie.</li>
+            <li>Aqui, em <a href="#bots">Bots</a>, clique em <b>Editar</b> no bot (ou em <b>Adicionar bot</b>) e cole no campo <b>Token do bot</b>.</li>
+            <li>O painel confere o token com o Discord e o guarda só neste computador, na pasta <code>tokens/</code> dos dados. Ele não volta para a tela nem entra no <code>bots.json</code>.</li>
+            <li>Salve a configuração e reinicie o bridge.</li>
+          </ol>
+          <p>Prefere não colar aqui? Defina a variável de ambiente do bot (veja em <b>Opções avançadas</b> do cadastro) ou informe ali o caminho de um arquivo com o token.</p>
+          <p>Nunca cole o token no Discord, em chat ou no Git. Se ele vazar, gere outro no portal e cole o novo aqui.</p>
+        </details>
+
+        <details class="card" id="t-assuntos">
+          <summary>Como o bot padrão escolhe quem responde</summary>
+          <p>Mensagem sem nome de bot vai para o <b>bot padrão</b>. Ele passa a vez ao bot cujos <b>assuntos</b> aparecem na mensagem.</p>
+          <ul>
+            <li>Em <a href="#bots">Bots</a>, clique em <b>Editar</b> e preencha <b>Assuntos</b>, separados por vírgula. Ex.: <code>site, interface, css</code>.</li>
+            <li>Maiúsculas e acentos não importam. Termine com <code>*</code> para pegar variações: <code>program*</code> vale para programa, programar e programação.</li>
+            <li>Se nenhum assunto combinar, responde o <b>bot reserva</b> escolhido em Preferências. Sem bot reserva, o próprio bot padrão responde.</li>
+            <li>Com um bot só, ele responde tudo direto.</li>
+          </ul>
+        </details>
+
+        <details class="card" id="t-chamar">
+          <summary>Como chamar um bot</summary>
+          <ul>
+            <li><b>Pelo nome:</b> escreva o nome ou um apelido na frase. Ex.: <code>Programador, isso vira aplicativo?</code></li>
+            <li><b>Marcando</b> o bot com @, ou <b>respondendo</b> a uma mensagem dele.</li>
+            <li><b>Sem nome:</b> o bot padrão recebe e escolhe quem responde (veja <a href="#tutoriais/assuntos">assuntos</a>).</li>
+            <li><b>Todos:</b> comece com <code>!todos</code> (não avisa o servidor inteiro) ou use <code>@everyone</code> / <code>@here</code>. Cada bot responde uma vez, mesmo se a frase citar um nome. Dá para desligar em Preferências.</li>
+            <li><b>Comandos:</b> <code>/status</code>, <code>/agentes</code>, <code>/nota</code>, <code>/git</code>, <code>/lembrete</code> e <code>/lembretes</code>.</li>
+          </ul>
+        </details>
+
+        <details class="card" id="t-canais">
+          <summary>Canais automáticos</summary>
+          <p>A sincronização cria o par de um canal novo no outro lado. Em <a href="#canais">Canais</a> você vê em que modo ela está:</p>
+          <ul>
+            <li><b>Somente prévia:</b> lista o que seria criado, sem criar nada. A primeira execução é assim.</li>
+            <li><b>Criação ligada:</b> o bridge pode criar os canais. Canal criado no Discord a partir do OpenBot nasce <b>privado</b>.</li>
+            <li><b>Desligada:</b> nada é espelhado.</li>
+          </ul>
+          <p>O painel não liga a criação, e não apaga nem arquiva canais. Confira a prévia antes de pedir para ligar. O bridge só usa código ou configuração novos depois de reiniciado.</p>
+          <p>Para vincular à mão dois canais que já existem, use <b>Vincular canal</b> com o nome no Discord, o nome e o ID no OpenBot, e salve.</p>
+          <p>O vínculo dá ao bot o histórico recente do projeto. Ele não copia as conversas do OpenBot para o Discord.</p>
+          <p>Para limitar quem usa os bots, abra <a href="#inicio">Início</a>, <b>Usuários autorizados</b>, salve e reinicie o bridge.</p>
+        </details>
+
+        <details class="card" id="t-semresposta">
+          <summary>O que fazer quando um bot não responde</summary>
+          <ol>
+            <li>Espere um pouco: o bot avisa “Recebi” e o agente pode demorar.</li>
+            <li>Confira se o OpenBot está aberto e se o agente está com <b>Local scripts</b> ligado.</li>
+            <li>Em <a href="#bots">Bots</a>, veja se o token foi encontrado e se o bot aparece online.</li>
+            <li>Em <a href="#inicio">Início</a>, clique em <b>Validar configuração</b> e leia a linha que diz FALTA ou erro.</li>
+            <li>Confira no portal do Discord se <b>Message Content Intent</b> está ligado e se o bot vê o canal.</li>
+            <li>Chame pelo nome, para não depender do bot padrão.</li>
+            <li>Mudou a configuração? Ela só vale depois de reiniciar o bridge.</li>
+          </ol>
+        </details>
+
+        <details class="card" id="t-restaurar">
+          <summary>Como restaurar a configuração</summary>
+          <ol>
+            <li>Cada salvamento com mudança guarda a versão anterior.</li>
+            <li>Em <a href="#inicio">Início</a>, clique em <b>Restaurar anterior</b> e confirme.</li>
+            <li>Confira bots e canais e depois clique em <b>Validar configuração</b>.</li>
+          </ol>
+          <p>Só existe uma versão anterior, e os arquivos de token não são alterados. Restaurar vale para o bridge depois de reiniciá-lo.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="savebar" class="savebar" hidden>
+  <span>Há mudanças não salvas.</span>
+  <div class="row">
+    <button type="button" data-action="reload">Descartar</button>
+    <button type="button" class="primary" data-action="save">Salvar configuração</button>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="dlgForm" novalidate>
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText"></p>
+    <div id="dlgFields" class="grid"></div>
+    <p id="dlgStatus" class="note" role="status"></p>
+    <p id="dlgError" class="error" role="alert"></p>
+    <div class="row end">
+      <button type="button" id="dlgCancel">Cancelar</button>
+      <button type="submit" id="dlgOk" class="primary">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>
